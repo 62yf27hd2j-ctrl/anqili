@@ -1,0 +1,219 @@
+/* ---------- Base ---------- */
+:root {
+  --ink: #1a1a1a;
+  --muted: #5c5c5c;
+  --line: #e3e1dc;
+  --bg: #fdfcfa;
+  --accent: #002856;
+  --gold: #DAA900;
+  --max-width: 780px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Georgia", "Iowan Old Style", "Palatino Linotype", serif;
+  line-height: 1.65;
+  font-size: 17px;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Header / Nav ---------- */
+header.site {
+  border-bottom: 1px solid var(--line);
+  padding: 32px 0 0;
+}
+
+header.site .wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.identity img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--line);
+}
+
+.identity h1 {
+  font-size: 1.5rem;
+  margin: 0 0 4px;
+  font-weight: 600;
+}
+
+.identity p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+nav.main {
+  display: flex;
+  gap: 22px;
+  padding-bottom: 14px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+nav.main a {
+  color: var(--ink);
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+nav.main a.active,
+nav.main a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--gold);
+  text-decoration: none;
+}
+
+/* ---------- Main content ---------- */
+main { padding: 40px 0 60px; }
+
+h2 {
+  font-size: 1.25rem;
+  margin: 40px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+h2:first-child { margin-top: 0; }
+
+h3 {
+  font-size: 1.05rem;
+  margin: 22px 0 6px;
+}
+
+p { margin: 0 0 14px; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+
+/* ---------- JMP callout ---------- */
+.jmp-box {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  padding: 18px 20px;
+  margin: 18px 0 28px;
+  background: #fff;
+}
+
+.jmp-box .label {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.jmp-box h3 { margin-top: 0; }
+
+.jmp-links a { margin-right: 14px; font-size: 0.9rem; }
+
+/* ---------- Lists: papers, courses, etc ---------- */
+.entry {
+  margin-bottom: 22px;
+}
+
+.entry .title {
+  font-weight: 600;
+}
+
+.entry .meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 2px 0 6px;
+}
+
+.entry .links a { margin-right: 12px; font-size: 0.88rem; }
+
+.tag {
+  display: inline-block;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-right: 6px;
+}
+
+/* ---------- CV table ---------- */
+.cv-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.cv-row .when {
+  flex: 0 0 130px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cv-row .what { flex: 1; }
+
+.download-btn {
+  display: inline-block;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 8px 18px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 20px;
+}
+
+.download-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ---------- Footer ---------- */
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 40px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+footer.site a { color: var(--muted); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  nav.main { flex-wrap: wrap; gap: 14px; }
+  .identity { flex-direction: column; align-items: flex-start; }
+  .cv-row { flex-direction: column; gap: 2px; }
+  .cv-row .when { flex: none; }
+}
